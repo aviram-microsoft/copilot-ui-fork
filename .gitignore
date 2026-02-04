@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Electron
+*.asar
+
+# Release builds
+release/
+test-results/
+src/renderer/build-info.json
+
+# Screenshots
+screenshot*.png
+
+# Evidence folder for testing
+evidence/
+plan.md

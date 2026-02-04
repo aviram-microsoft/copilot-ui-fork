@@ -1,0 +1,100 @@
+{
+  "name": "copilot-skins",
+  "version": "1.5.4",
+  "description": "A beautiful native desktop GUI for GitHub Copilot",
+  "main": "./out/main/index.js",
+  "author": "Ido Frizler",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npm run prebuild-info && electron-vite dev",
+    "build": "npm run prebuild-info && electron-vite build",
+    "preview": "npm run prebuild-info && electron-vite preview",
+    "start": "npm run prebuild-info && electron-vite dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:components": "vitest run --config vitest.config.ts tests/components",
+    "test:e2e": "npm run build && npx playwright test",
+    "test:e2e:headed": "npm run build && npx playwright test --headed",
+    "test:integration": "node --import tsx/esm tests/integration/choice-detection.test.ts",
+    "test:all": "npm run test && npm run test:e2e",
+    "postinstall": "npx patch-package && npx @electron/rebuild -w node-pty",
+    "rebuild-pty": "npx @electron/rebuild -f -w node-pty",
+    "prebuild-info": "node scripts/build-info.js",
+    "clean": "node -e \"const fs=require('fs');['out','release'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true})}catch{}})\"",
+    "dist": "npm run test && npm run clean && npm run prebuild-info && electron-vite build && electron-builder --mac --dir && node -e \"const pkg=require('./package.json'); const {execSync}=require('child_process'); const dmg='release/Copilot-Skins-'+pkg.version+'-arm64.dmg'; execSync('hdiutil create -volname \\'Copilot Skins\\' -srcfolder release/mac-arm64 -ov -format UDZO '+dmg, {stdio:'inherit'})\"",
+    "dist:win": "npm run test && npm run clean && npm run prebuild-info && electron-vite build && electron-builder --win --dir",
+    "prepare": "husky"
+  },
+  "build": {
+    "appId": "com.idofrizler.copilot-skins",
+    "productName": "Copilot Skins",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/@github/copilot-*/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "0.1.15",
+    "@microsoft/clarity": "^1.0.2",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron-log": "^5.4.3",
+    "electron-store": "^11.0.0",
+    "node-pty": "^1.1.0",
+    "playwright": "^1.58.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.0",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@electron/rebuild": "^4.0.2",
+    "@playwright/test": "^1.58.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.0",
+    "electron": "^28.1.0",
+    "electron-builder": "^26.4.0",
+    "electron-vite": "^2.0.0",
+    "husky": "^9.1.7",
+    "jsdom": "^27.4.0",
+    "patch-package": "^8.0.1",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
