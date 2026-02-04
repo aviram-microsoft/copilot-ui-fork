@@ -20,7 +20,7 @@ Each session maintains its own working directory, model, allowed commands, and f
 
 ### 🌳 Git Worktree Sessions
 
-Instead of just a new tab, create a worktree session—a completely isolated git worktree tied to a branch. TEST
+Instead of just a new tab, create a worktree session—a completely isolated git worktree tied to a branch.
 
 Paste a GitHub issue URL. Copilot Skins fetches the issue (title, body, comments), creates a git worktree in `~/.copilot-sessions/` and opens a new session in that worktree.
 
